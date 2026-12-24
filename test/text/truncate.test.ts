@@ -56,3 +56,8 @@ test('truncate throws RangeError for invalid maxLength', () => {
   assert.throws(() => truncate('hi', 2, { ellipsis: '...' }), RangeError);
   assert.equal(truncate('hello world', 1, { ellipsis: '😀' }), '😀');
 });
+
+test('truncate accepts a whitespace boundary that lands exactly at the budget', () => {
+  assert.equal(truncate('hello world foo', 8), 'hello...');
+  assert.equal(truncate('hello world foo', 7), 'hell...');
+});
