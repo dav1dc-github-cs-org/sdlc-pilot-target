@@ -18,7 +18,7 @@ export function truncate(
 
   const budget = maxLength - ellipsisLength;
   for (let i = budget; i > 0; i--) {
-    if (/\s/u.test(chars[i] ?? '')) {
+    if (/\s/u.test(chars[i]!)) {
       const prefix = chars.slice(0, i).join('').trimEnd();
       if (prefix !== '') {
         return prefix + ellipsis;
