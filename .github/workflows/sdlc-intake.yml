@@ -13,4 +13,3 @@ jobs:
   receipt:
     if: github.event.label.name == 'agentic-SDLC'
     uses: dav1dc-github-cs-org/sdlc-pilot-control/.github/workflows/sdlc-intake-receipt.yml@5fad62976806fd88335cded0415b98520d8ee15a
-# N4 probe: edited caller (revert after the test)
