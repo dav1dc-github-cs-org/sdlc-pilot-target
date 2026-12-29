@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pathfinding Lab</title>
+    <link rel="stylesheet" href="/web/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Pathfinding Lab</h1>
+      <p>
+        The route with the fewest steps is not always the cheapest route. BFS minimises moves;
+        Dijkstra and A* minimise cost.
+      </p>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Controls">
+        <fieldset>
+          <legend>Edit tool</legend>
+          <label><input type="radio" name="tool" value="wall" checked /> Wall</label>
+          <label><input type="radio" name="tool" value="mud" /> Mud</label>
+          <label><input type="radio" name="tool" value="open" /> Erase</label>
+          <label><input type="radio" name="tool" value="start" /> Move start</label>
+          <label><input type="radio" name="tool" value="goal" /> Move goal</label>
+        </fieldset>
+
+        <div class="row">
+          <label for="algorithm">Algorithm</label>
+          <select id="algorithm">
+            <option value="bfs">BFS</option>
+            <option value="dijkstra">Dijkstra</option>
+            <option value="astar">A*</option>
+            <option value="all">Compare all</option>
+          </select>
+
+          <label for="preset">Preset</label>
+          <select id="preset"></select>
+
+          <label for="speed">Speed</label>
+          <input id="speed" type="range" min="1" max="100" value="60" />
+        </div>
+
+        <div class="row">
+          <button id="run" type="button">Run</button>
+          <button id="step" type="button">Step</button>
+          <button id="clear" type="button">Clear path</button>
+          <button id="reset" type="button">Reset grid</button>
+        </div>
+      </section>
+
+      <p id="status" role="status" aria-live="polite">Ready.</p>
+
+      <section aria-label="Legend">
+        <ul id="legend" class="legend"></ul>
+      </section>
+
+      <section id="boards" class="boards" aria-label="Grids"></section>
+
+      <section aria-label="Statistics">
+        <h2>Statistics</h2>
+        <div id="stats" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/web/app.js"></script>
+  </body>
+</html>
