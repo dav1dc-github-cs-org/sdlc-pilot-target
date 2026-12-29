@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createGrid, parseGrid, withTerrain } from '../../src/pathfinding/grid.ts';
 import { search, type Algorithm } from '../../src/pathfinding/search.ts';
+import { presets } from '../../src/pathfinding/presets.ts';
 
 const ALGORITHMS: readonly Algorithm[] = ['bfs', 'dijkstra', 'astar'];
 
@@ -83,4 +84,37 @@ test('A* ties on f prefer lower heuristic, then earlier insertion', () => {
   const { grid, start, goal } = parseGrid(['S..', '...', '..G']);
   const result = search('astar', grid, start, goal);
   assert.deepEqual(coords(result.visited), [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]]);
+});
+
+test('visited lists each expanded cell once for every algorithm and preset', () => {
+  for (const preset of presets) {
+    const { grid, start, goal } = parseGrid(preset.lines);
+    for (const algorithm of ALGORITHMS) {
+      const { visited } = search(algorithm, grid, start, goal);
+      const keys = visited.map((c) => `${c.row},${c.col}`);
+      assert.equal(new Set(keys).size, keys.length, `${preset.id} ${algorithm}`);
+    }
+  }
+});
+
+test('no-route visited length equals the reachable cell count', () => {
+  const preset = presets.find((p) => p.id === 'no-route')!;
+  const { grid, start, goal } = parseGrid(preset.lines);
+  const reachable = new Set([`${start.row},${start.col}`]);
+  const stack = [start];
+  while (stack.length > 0) {
+    const { row, col } = stack.pop()!;
+    for (const [dr, dc] of [[-1, 0], [0, 1], [1, 0], [0, -1]] as const) {
+      const r = row + dr;
+      const c = col + dc;
+      if (r < 0 || c < 0 || r >= grid.rows || c >= grid.cols) continue;
+      if (grid.terrain[r * grid.cols + c] === 'wall') continue;
+      if (reachable.has(`${r},${c}`)) continue;
+      reachable.add(`${r},${c}`);
+      stack.push({ row: r, col: c });
+    }
+  }
+  for (const algorithm of ALGORITHMS) {
+    assert.equal(search(algorithm, grid, start, goal).visited.length, reachable.size);
+  }
 });

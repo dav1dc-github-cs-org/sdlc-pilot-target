@@ -113,8 +113,11 @@ function weighted(
     },
   ];
   const visited: Cell[] = [];
+  const expanded = new Set<number>();
   while (queue.length > 0) {
     const { index } = takeBest(queue);
+    if (expanded.has(index)) continue;
+    expanded.add(index);
     const cell = cellAt(grid, index);
     visited.push(cell);
     if (index === goalIndex) return buildResult(grid, parents, index, visited);
