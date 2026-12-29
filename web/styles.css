@@ -1,0 +1,133 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 1rem 2rem;
+  color: #111;
+  background: #fff;
+}
+
+fieldset {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+}
+
+fieldset label {
+  margin-right: 0.75rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+button {
+  padding: 0.35rem 0.9rem;
+}
+
+.boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.board h3 {
+  margin: 0 0 0.25rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1px;
+  background: #444;
+  border: 2px solid #444;
+  width: max-content;
+  user-select: none;
+  touch-action: none;
+}
+
+.cell {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: bold 13px/1 monospace;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.compact .cell {
+  width: 14px;
+  height: 14px;
+  font-size: 9px;
+}
+
+.cell.mud {
+  background: #c9a66b repeating-linear-gradient(45deg, #8a6a33 0 2px, transparent 2px 6px);
+}
+
+.cell.wall {
+  background: #222;
+  color: #fff;
+}
+
+.cell.visited {
+  background-color: #cfe8ff;
+  box-shadow: inset 0 0 0 2px #1d6fb8;
+}
+
+.cell.path {
+  background-color: #ffe27a;
+  box-shadow: inset 0 0 0 3px #b8860b;
+}
+
+.cell.start,
+.cell.goal {
+  box-shadow: inset 0 0 0 3px #111;
+}
+
+.cell.start {
+  background: #8fdc8f;
+}
+
+.cell.goal {
+  background: #f29a9a;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend .cell {
+  border: 1px solid #444;
+}
+
+table.stats {
+  border-collapse: collapse;
+  margin-bottom: 0.75rem;
+}
+
+table.stats th,
+table.stats td {
+  border: 1px solid #444;
+  padding: 0.25rem 0.6rem;
+  text-align: left;
+}
+
+td.best {
+  font-weight: bold;
+  background: #e6f7e6;
+  outline: 2px solid #1a7f1a;
+}
