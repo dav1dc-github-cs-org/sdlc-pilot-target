@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku Lab</title>
+<link rel="stylesheet" href="/web/sudoku/styles.css">
+</head>
+<body>
+<main>
+  <h1>Sudoku Lab</h1>
+  <p class="intro">Backtracking tries digits in order; constraint propagation places forced digits first and guesses in the cell with the fewest candidates.</p>
+
+  <div class="layout">
+    <section aria-label="Puzzle">
+      <div id="board" class="board" role="group" aria-label="Sudoku board"></div>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="swatch cell" data-origin="given">5</span> Given digit (bold)</li>
+        <li><span class="swatch cell" data-origin="user">5</span> Your digit (italic, underlined)</li>
+        <li><span class="swatch cell" data-origin="force">5</span> Forced digit (corner mark F)</li>
+        <li><span class="swatch cell" data-origin="guess">5</span> Guessed digit (corner mark G, double outline)</li>
+        <li><span class="swatch cell" data-origin="given" data-conflict="true">5</span> Conflict (dashed outline)</li>
+      </ul>
+    </section>
+
+    <section aria-label="Controls" class="controls">
+      <div class="field">
+        <label for="strategy">Strategy</label>
+        <select id="strategy">
+          <option value="backtracking">Backtracking</option>
+          <option value="propagation">Propagation</option>
+          <option value="compare">Compare both</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+      </div>
+      <div class="field">
+        <label for="speed">Animation speed</label>
+        <input id="speed" type="range" min="1" max="100" value="30">
+      </div>
+      <div class="buttons">
+        <button type="button" id="solve">Solve</button>
+        <button type="button" id="step">Step</button>
+        <button type="button" id="clear-solution">Clear solution</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <div class="field">
+        <label for="puzzle-text">Puzzle (81 characters, use . or 0 for empty)</label>
+        <textarea id="puzzle-text" rows="3" spellcheck="false"></textarea>
+        <button type="button" id="load">Load</button>
+      </div>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section aria-label="Statistics">
+    <h2>Stats</h2>
+    <div id="stats" class="stats" aria-live="polite"></div>
+  </section>
+</main>
+<script type="module" src="/web/sudoku/app.js"></script>
+</body>
+</html>
